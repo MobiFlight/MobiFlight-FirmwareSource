@@ -711,6 +711,7 @@ void generateSerial(bool force)
         // requests a new one, he will get the UniqueID and it's marked in the EEPROM
         if (MFeeprom.read_byte(MEM_OFFSET_SERIAL) == 'S' && MFeeprom.read_byte(MEM_OFFSET_SERIAL + 1) == 'N') {
             MFeeprom.write_byte(MEM_OFFSET_SERIAL, 0x00);
+            MFeeprom.commit();
         }
 #endif
         return;
